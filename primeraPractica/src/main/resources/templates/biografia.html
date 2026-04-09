@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Biografía</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #38bdf8);
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .tarjeta {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            padding: 40px 30px;
+            text-align: center;
+            animation: aparecer 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .foto-perfil {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid #2563eb;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .foto-perfil img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .titulo {
+            font-size: 32px;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-size: 16px;
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .descripcion {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .habilidades {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .skill-tag {
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e40af;
+            border: 1px solid #e2e8f0;
+        }
+
+        .acciones {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .boton-home {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2);
+            border: none;
+        }
+
+        .boton-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(37, 99, 235, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        .logout-btn:hover {
+            color: #dc2626;
+        }
+
+        @media (max-width: 480px) {
+            .tarjeta { padding: 30px 20px; }
+            .titulo { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta">
+        <div class="foto-perfil">
+            <img th:src="@{/f2.png}" alt="Foto de perfil">
+        </div>
+
+        <h1 class="titulo" >Luis Ronaldo Valdizón Contreras</h1>
+        <p class="subtitulo">Estudiante de Informática</p>
+
+        <p class="descripcion">
+            Soy un apasionado por la tecnología y el diseño. Me gusta crear
+            páginas web, jugar videojuegos, hablar con mis amigos y hacer que las cosas funcionen
+            bien.
+        </p>
+
+        <div class="habilidades">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Git</span>
+        </div>
+
+        <div class="acciones">
+            <a th:href="@{/home}" class="boton-home">Volver a Home</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-btn">
+                    Cerrar sesión
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
